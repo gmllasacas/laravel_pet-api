@@ -1,0 +1,4 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+2 3 * * * www-data cd /var/www/html && php artisan appointments:check_upcoming
+* * * * * www-data cd /var/www/html && php artisan appointments:15_min_to_start

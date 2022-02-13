@@ -1,0 +1,30 @@
+version: "3.1"
+services:
+
+    app-api-mysql-dev:
+      image: mysql:8.0
+      container_name: app-api-db-dev
+      working_dir: /data
+      volumes:
+        - ./data:/data
+      environment:
+        - MYSQL_ROOT_PASSWORD=app
+        - MYSQL_DATABASE=app
+        - MYSQL_USER=app
+        - MYSQL_PASSWORD=app
+      ports:
+        - "8091:3306"
+
+    app-api-php-apache-dev:
+      build: .
+      container_name: app-api-php-apache-dev
+      working_dir: /var/www/html
+      environment:
+        PHP_IDE_CONFIG: "serverName=Docker"
+        DEBUG: 1
+      volumes:
+        - ../../:/var/www/html
+        - ./.env:/var/www/html/.env
+        - ./php-ini-overrides.ini:/usr/local/etc/php/conf.d/99-overrides.ini
+      ports:
+       - "8090:80"

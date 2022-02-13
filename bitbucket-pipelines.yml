@@ -1,0 +1,33 @@
+image: mcr.microsoft.com/azure-cli
+
+definitions:
+  steps:
+  - step: &all
+      services:
+      - docker
+      script:
+      - docker build . -f docker/Dockerfile -t $REGISTRY_DNS_NAME/$BITBUCKET_REPO_SLUG:${BITBUCKET_BRANCH/\//_}-$BITBUCKET_COMMIT
+      - az login --service-principal --username $AZURE_APP_ID --password $AZURE_PASSWORD --tenant $AZURE_TENANT_ID
+      - az acr login --name $REGISTRY_NAME
+      - docker push $REGISTRY_DNS_NAME/$BITBUCKET_REPO_SLUG:${BITBUCKET_BRANCH/\//_}-$BITBUCKET_COMMIT
+      - pipe: docker://qrilka/azure-web-apps-containers-deploy
+        variables:
+          AZURE_APP_ID: $AZURE_APP_ID
+          AZURE_PASSWORD: $AZURE_PASSWORD
+          AZURE_TENANT_ID: $AZURE_TENANT_ID
+          AZURE_RESOURCE_GROUP: $AZURE_RESOURCE_GROUP
+          AZURE_APP_NAME: $AZURE_APP_NAME
+          DOCKER_CUSTOM_IMAGE_NAME: $REGISTRY_DNS_NAME/$BITBUCKET_REPO_SLUG:$BITBUCKET_BRANCH-$BITBUCKET_COMMIT
+          SLOT: $BITBUCKET_BRANCH
+ 
+
+pipelines:
+  branches:
+    development:
+    - step:
+        deployment: development
+        <<: *all
+    prod:
+    - step:
+        deployment: prod
+        <<: *all

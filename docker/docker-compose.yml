@@ -1,0 +1,38 @@
+version: "3.1"
+services:
+    app-api-php-fpm:
+      build:
+        context: ..
+        dockerfile: docker/Dockerfile
+      container_name: app-api-php-apache
+      working_dir: /var/www/html
+      environment:
+        - APP_KEY
+        - PASSPORT_PRIVATE_KEY
+        - PASSPORT_PUBLIC_KEY
+        - EZYVET_CLIENT_SECRET
+        - DB_CONNECTION
+        - DB_HOST
+        - DB_PORT
+        - DB_DATABASE
+        - DB_USERNAME
+        - DB_PASSWORD
+        - DB_SSLMODE=none
+        - AZURE_STORAGE_NAME
+        - AZURE_STORAGE_CONTAINER
+        - AZURE_STORAGE_KEY
+        - TWILIO_SID
+        - TWILIO_TOKEN
+        - WEB_URL
+        - PAYJUNCTION_USERNAME
+        - PAYJUNCTION_PASS
+        - PAYJUNCTION_KEY
+        - PAYJUNCTION_ENDPOINT
+        - MAIL_PASSWORD
+      ports:
+       - "8100:80"
+      deploy:
+        resources:
+          limits:
+            cpus: '1'
+            memory: 2G

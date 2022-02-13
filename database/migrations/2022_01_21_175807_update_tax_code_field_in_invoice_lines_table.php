@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class UpdateTaxCodeFieldInInvoiceLinesTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        if (Schema::hasColumn('invoice_lines', 'tax_code')) {
+            Schema::table('invoice_lines', function (Blueprint $table) {
+                $table->string('tax_code', 20)->change();
+            });
+        }
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        if (Schema::hasColumn('invoice_lines', 'tax_code')) {
+            Schema::table('invoice_lines', function (Blueprint $table) {
+                $table->string('tax_code', 2)->change();
+            });
+        }
+    }
+}

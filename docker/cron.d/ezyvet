@@ -1,0 +1,16 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+0 0 * * 0 www-data cd /var/www/html && php artisan ezyvet:pull contact_details_types
+5 0 * * 0 www-data cd /var/www/html && php artisan ezyvet:pull payment_methods
+10 0 * * 0 www-data cd /var/www/html && php artisan ezyvet:pull pet_species
+15 0 * * 0 www-data cd /var/www/html && php artisan ezyvet:pull pet_breeds
+20 0 * * 0 www-data cd /var/www/html && php artisan ezyvet:pull pet_sexes
+25 0 * * 0 www-data cd /var/www/html && php artisan ezyvet:pull pet_problems
+30 0 * * 0 www-data cd /var/www/html && php artisan ezyvet:pull appointment_types
+35 0 * * 0 www-data cd /var/www/html && php artisan ezyvet:pull appointment_statuses
+10 1 * * * www-data cd /var/www/html && php artisan ezyvet:pull veterinarians
+0,30 * * * * www-data cd /var/www/html && php artisan ezyvet:pull medications
+20,50 * * * * www-data cd /var/www/html && php artisan ezyvet:pull appointments appointment_type
+*/3 * * * * www-data cd /var/www/html && php artisan ezyvet:pull payments
+0 7 * * * www-data cd /var/www/html && php artisan membership-plans:upgrade
+10 7 * * * www-data cd /var/www/html && php artisan membership-plans:expire

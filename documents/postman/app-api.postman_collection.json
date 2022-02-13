@@ -1,0 +1,2780 @@
+{
+	"info": {
+		"_postman_id": "04365998-4935-4216-8562-7899a4947597",
+		"name": "app-api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"token\", jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "admin@mydomain.com",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "password",
+									"value": "qwerty123",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "tester2@email.com",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "password",
+									"value": "Qwerty123",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "test21@test.com",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "password",
+									"value": "test123",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "test_register10@email.com",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "password",
+									"value": "qwerty123",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "user1@example.com",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "password",
+									"value": "Qwerty123",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "user2@example.com",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "password",
+									"value": "Test1234",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "user3@example.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "Test1234",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/auth/get_token",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"auth",
+								"get_token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "recover password",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"token\", jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "tester2@email.com",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/auth/recover-password",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"auth",
+								"recover-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "reset password",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"token\", jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiYjgyZjI5MmRiODZkZWEzNjEyZTAyZDhkNWYzZWI4OWM3NGE1MDUyNzJiY2E3MzQwM2IzZGJhNGJiODMyOWE4OWM3ZTRhZTJlZDhlOTAyYzEiLCJpYXQiOjE2MzkwOTg1NjguNTY2MzM0LCJuYmYiOjE2MzkwOTg1NjguNTY2MzQxLCJleHAiOjE2MzkxODQ5NjguNTYwNzUyLCJzdWIiOiIzIiwic2NvcGVzIjpbInVzZXI6cmVzZXQtcGFzc3dvcmQiXX0.Y41wfFwuD3tgeML_qBrRsb8lVz84XMid57aJawMea_ajEzSa0bQdUiAWWn1gXXE9LkTSU_Kyc9Mu3mZKiMmn5OmFPqE3MjYoU4dG-N2nu3p6M5FNiWrcoBp-r9gFy6xJdYKBz61rkEZ573KtyQNQKC375ckiMwYU0ef-GuKS91D2kh56FRX6Bi5Y6RSh0RFMcYVlr6luZuM5xgcntRrir2N6DJIa089jbJj3FDw7eV_GFXj9mRCcooWsvNl8kO5j3D88f4A2WpFIZSCFw3syG067dMdKCX0etMxx4xKRKnPTZuIAJDqtEzuYRFEXjNTForDjs4HmVKUAQF8oNl2C_7eFSbrCHGe9wo30JkmTVW5N9iqxqydIzdDegwmU9rKsV2nJ0J7zTI7BSnVY08lXW8Sc1X0selAH99vdOFTSQHayZPGeG2FPFTwCykqsuRM0k0f5o9lkFrrYgRwYO1pyIcq3oxhcA4HtSP70iGKBUmzF3Z__VVllL36Zc3qBcmsq2Qt4yQ3V9icAV9w06ZjHXbhk-NAuO8sbn4JCEP74fxAG1CPZMesCOrBVsIr7iH2yuV1FWJCHNhI8-hlUq7zYkENxPH1eO86mQQ2Qo7B8ocVwg4XqUo1UeKeEDFCFmreJ6K-LHAMI3PsFfMhHG27QG66mmQABA11TjwFhcPQKvuE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "new_password",
+									"value": "Qwerty123",
+									"type": "text"
+								},
+								{
+									"key": "new_password_confirmation",
+									"value": "Qwerty123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/auth/reset-password",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"auth",
+								"reset-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "register",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "first_name",
+									"value": "Peter",
+									"type": "text"
+								},
+								{
+									"key": "last_name",
+									"value": "Parker",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "user4@example.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "Qwerty123",
+									"type": "text"
+								},
+								{
+									"key": "accepts_legal",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "accepts_sms",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/auth/register",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							],
+							"query": [
+								{
+									"key": "Authorization",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "locations",
+			"item": [
+				{
+					"name": "list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/location",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"location"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "654",
+									"disabled": true
+								},
+								{
+									"key": "city",
+									"value": "Miami",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "profile",
+					"item": [
+						{
+							"name": "Icons",
+							"item": [
+								{
+									"name": "get",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{token}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "formdata",
+											"formdata": []
+										},
+										"url": {
+											"raw": "{{url-api-v1}}/user/profile/icon",
+											"host": [
+												"{{url-api-v1}}"
+											],
+											"path": [
+												"user",
+												"profile",
+												"icon"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "create",
+									"protocolProfileBehavior": {
+										"disabledSystemHeaders": {
+											"accept": true
+										}
+									},
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{token}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [
+											{
+												"key": "Accept",
+												"type": "text",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "formdata",
+											"formdata": [
+												{
+													"key": "image",
+													"type": "file",
+													"src": "/C:/Users/gianl/Desktop/profile_1110.png"
+												}
+											]
+										},
+										"url": {
+											"raw": "{{url-api-v1}}/user/profile/icon",
+											"host": [
+												"{{url-api-v1}}"
+											],
+											"path": [
+												"user",
+												"profile",
+												"icon"
+											],
+											"query": [
+												{
+													"key": "Authorization",
+													"value": "",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "update icon",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{token}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "urlencoded",
+											"urlencoded": [
+												{
+													"key": "image",
+													"value": "https://appstorage.blob.core.windows.net/profiles/user-profile/11637003065_150x100.jpg",
+													"type": "text"
+												}
+											]
+										},
+										"url": {
+											"raw": "{{url-api-v1}}/user/profile/icon",
+											"host": [
+												"{{url-api-v1}}"
+											],
+											"path": [
+												"user",
+												"profile",
+												"icon"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "get",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url-api-v1}}/user/profile",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"user",
+										"profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "first_name",
+											"value": "Ezy Name",
+											"type": "text"
+										},
+										{
+											"key": "last_name",
+											"value": "Lastname",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"value": "avatar.jpg",
+											"type": "text"
+										},
+										{
+											"key": "phone_number",
+											"value": "1234567",
+											"type": "text"
+										},
+										{
+											"key": "address",
+											"value": "Street",
+											"type": "text"
+										},
+										{
+											"key": "address2",
+											"value": "Test",
+											"type": "text"
+										},
+										{
+											"key": "city",
+											"value": "Los Angeles",
+											"type": "text"
+										},
+										{
+											"key": "state_code",
+											"value": "CA",
+											"type": "text"
+										},
+										{
+											"key": "zip_code",
+											"value": "1111113",
+											"type": "text"
+										},
+										{
+											"key": "preferred_location",
+											"value": "1",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url-api-v1}}/user/profile",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"user",
+										"profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "create",
+							"protocolProfileBehavior": {
+								"disabledSystemHeaders": {
+									"accept": true
+								}
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"type": "text",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "role",
+											"value": "pet_parent",
+											"type": "text"
+										},
+										{
+											"key": "first_name",
+											"value": "EzyName Stage QA",
+											"type": "text"
+										},
+										{
+											"key": "last_name",
+											"value": "EzyLastName 2",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test84@email.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "qwerty123",
+											"type": "text"
+										},
+										{
+											"key": "accepts_legal",
+											"value": "1",
+											"type": "text"
+										},
+										{
+											"key": "accepts_sms",
+											"value": "1",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url-api-v1}}/user/profile",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"user",
+										"profile"
+									],
+									"query": [
+										{
+											"key": "Authorization",
+											"value": "",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "notification-settings",
+					"item": [
+						{
+							"name": "get",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url-api-v1}}/user/notification-settings",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"user",
+										"notification-settings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "appointments_email",
+											"value": "1",
+											"type": "text"
+										},
+										{
+											"key": "appointments_sms",
+											"value": "0",
+											"type": "text"
+										},
+										{
+											"key": "appointments_push_notification",
+											"value": "1",
+											"type": "text"
+										},
+										{
+											"key": "subscription_email",
+											"value": "1",
+											"type": "text"
+										},
+										{
+											"key": "subscription_sms",
+											"value": "0",
+											"type": "text"
+										},
+										{
+											"key": "subscription_push_notification",
+											"value": "1",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url-api-v1}}/user/notification-settings",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"user",
+										"notification-settings"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "update password",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"token\", jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "current_password",
+									"value": "Qwerty123",
+									"type": "text"
+								},
+								{
+									"key": "new_password",
+									"value": "Qwerty123",
+									"type": "text"
+								},
+								{
+									"key": "new_password_confirmation",
+									"value": "Qwerty123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/user/update-password",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"user",
+								"update-password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "pet",
+			"item": [
+				{
+					"name": "visits",
+					"item": [
+						{
+							"name": "list",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/visit",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"visit"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "147"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "sumary",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/visit/:consult_id",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"visit",
+										":consult_id"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "2"
+										},
+										{
+											"key": "consult_id",
+											"value": "5755"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "download",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/visit/:consult_id/download",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"visit",
+										":consult_id",
+										"download"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "2"
+										},
+										{
+											"key": "consult_id",
+											"value": "5755"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "experience",
+					"item": [
+						{
+							"name": "update experience",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "experience_questions[0][question]",
+											"value": "When does [Pet Name] typically start showing signs of stress?",
+											"type": "text"
+										},
+										{
+											"key": "experience_questions[0][answer]",
+											"value": "When staff entered the exam room",
+											"type": "text"
+										},
+										{
+											"key": "experience_questions[1][question]",
+											"value": "Does [Pet Name] ever show reluctance getting into the car or carrier?",
+											"type": "text"
+										},
+										{
+											"key": "experience_questions[1][answer]",
+											"value": "Sometimes",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/experience",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"experience"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "insurance",
+					"item": [
+						{
+							"name": "create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "carrier",
+											"value": "Lemonade 2",
+											"type": "text"
+										},
+										{
+											"key": "insurance_plan",
+											"value": "Pet Health",
+											"type": "text"
+										},
+										{
+											"key": "member_id",
+											"value": "87654321",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/insurance",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"insurance"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "25"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/insurance",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"insurance"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "25"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "carrier",
+											"value": "Lemonade Updated",
+											"type": "text"
+										},
+										{
+											"key": "insurance_plan",
+											"value": "Pet Health Plan",
+											"type": "text"
+										},
+										{
+											"key": "member_id",
+											"value": "123",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/insurance",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"insurance"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "25"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": []
+								},
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/insurance",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"insurance"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "25"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "pre-visit",
+					"item": [
+						{
+							"name": "get",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/pre-visit-plan",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"pre-visit-plan"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "download",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/pre-visit-plan/download",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"pre-visit-plan",
+										"download"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "vaccination",
+					"item": [
+						{
+							"name": "list",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": []
+								},
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/vaccination",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"vaccination"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "4"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "download",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/vaccination/download",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"vaccination",
+										"download"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "membership plan",
+					"item": [
+						{
+							"name": "history",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/membership-plan",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"membership-plan"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "3"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "add plan",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "membership_plan_id",
+											"value": "2",
+											"type": "text"
+										},
+										{
+											"key": "payment_method_id",
+											"value": "6",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url-api-v1}}/pet/:pet_id/membership-plan",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"pet",
+										":pet_id",
+										"membership-plan"
+									],
+									"variable": [
+										{
+											"key": "pet_id",
+											"value": "3"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/pet",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"pet"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list species",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/pet-species",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"pet-species"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Can",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list breeds",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/pet-breeds?specie_id=2",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"pet-breeds"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "afg",
+									"disabled": true
+								},
+								{
+									"key": "specie_id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list sexes",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/pet-sexes",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"pet-sexes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list traits",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/pet-traits",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"pet-traits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list calming options",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/pet-calming-options",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"pet-calming-options"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "Pet with pv",
+									"type": "text"
+								},
+								{
+									"key": "specie_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "breed_id",
+									"value": "160",
+									"type": "text"
+								},
+								{
+									"key": "sex_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "age",
+									"value": "11",
+									"type": "text"
+								},
+								{
+									"key": "weight",
+									"value": "20",
+									"type": "text"
+								},
+								{
+									"key": "microchip_id",
+									"value": "12323453245",
+									"type": "text"
+								},
+								{
+									"key": "birthday",
+									"value": "01/10/2010",
+									"type": "text"
+								},
+								{
+									"key": "adoption_date",
+									"value": "01/23/2010",
+									"type": "text"
+								},
+								{
+									"key": "experienced_aggression",
+									"value": "It is an test text.",
+									"type": "text"
+								},
+								{
+									"key": "insurance",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "favorite_toy",
+									"value": "Duck",
+									"type": "text"
+								},
+								{
+									"key": "favorite_treat",
+									"value": "Testtt",
+									"type": "text"
+								},
+								{
+									"key": "photo_url",
+									"value": "http://photo-url.com/photo1234",
+									"type": "text"
+								},
+								{
+									"key": "pet_traits[0][pet_trait_id]",
+									"value": "6",
+									"type": "text"
+								},
+								{
+									"key": "pet_traits[1][pet_trait_id]",
+									"value": "10",
+									"type": "text"
+								},
+								{
+									"key": "pet_calming_options[0][pet_calming_option_id]",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "pet_calming_options[1][pet_calming_option_id]",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "previous_vet[name]",
+									"value": "Peter Parker Vet",
+									"type": "text"
+								},
+								{
+									"key": "previous_vet[address]",
+									"value": "Street PVet",
+									"type": "text"
+								},
+								{
+									"key": "previous_vet[phone_number]",
+									"value": "123345567",
+									"type": "text"
+								},
+								{
+									"key": "is_secondary_authorized_person",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "secondary_authorized_person_name",
+									"value": "aaa",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/pet",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"pet"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/pet/:pet_id",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"pet",
+								":pet_id"
+							],
+							"variable": [
+								{
+									"key": "pet_id",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "Pet with pv",
+									"type": "text"
+								},
+								{
+									"key": "specie_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "breed_id",
+									"value": "160",
+									"type": "text"
+								},
+								{
+									"key": "sex_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "age",
+									"value": "11",
+									"type": "text"
+								},
+								{
+									"key": "weight",
+									"value": "20",
+									"type": "text"
+								},
+								{
+									"key": "microchip_id",
+									"value": "12323453245",
+									"type": "text"
+								},
+								{
+									"key": "birthday",
+									"value": "01/10/2010",
+									"type": "text"
+								},
+								{
+									"key": "adoption_date",
+									"value": "01/23/2010",
+									"type": "text"
+								},
+								{
+									"key": "experienced_aggression",
+									"value": "It is a test text.",
+									"type": "text"
+								},
+								{
+									"key": "insurance",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "favorite_toy",
+									"value": "Duck",
+									"type": "text"
+								},
+								{
+									"key": "favorite_treat",
+									"value": "Testtt",
+									"type": "text"
+								},
+								{
+									"key": "photo_url",
+									"value": "http://photo-url.com/photo1234",
+									"type": "text"
+								},
+								{
+									"key": "pet_traits[0][pet_trait_id]",
+									"value": "6",
+									"type": "text"
+								},
+								{
+									"key": "pet_traits[1][pet_trait_id]",
+									"value": "4",
+									"type": "text"
+								},
+								{
+									"key": "pet_calming_options[0][pet_calming_option_id]",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "pet_calming_options[1][pet_calming_option_id]",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "previous_vet[name]",
+									"value": "Peter Parker Vet",
+									"type": "text"
+								},
+								{
+									"key": "previous_vet[address]",
+									"value": "Street PVet",
+									"type": "text"
+								},
+								{
+									"key": "previous_vet[phone_number]",
+									"value": "123345567",
+									"type": "text"
+								},
+								{
+									"key": "is_secondary_authorized_person",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "secondary_authorized_person_name",
+									"value": "zzz",
+									"type": "text"
+								}
+							],
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/pet/:pet_id",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"pet",
+								":pet_id"
+							],
+							"variable": [
+								{
+									"key": "pet_id",
+									"value": "971"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "appointment",
+			"item": [
+				{
+					"name": "check-in",
+					"item": [
+						{
+							"name": "update check-in",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "check_in_questions[0][question]",
+											"value": "What food do you currently feed [Pet Name]?",
+											"type": "text"
+										},
+										{
+											"key": "check_in_questions[0][answer]",
+											"value": "Taste of the Wild",
+											"type": "text"
+										},
+										{
+											"key": "check_in_questions[1][question]",
+											"value": "Do you  have any additional concerns for the vet?",
+											"type": "text"
+										},
+										{
+											"key": "check_in_questions[1][answer]",
+											"value": "Kovu usually does well around new people but he might be anxious during this visit.",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url-api-v1}}/appointment/:appointment_id/check-in",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"appointment",
+										":appointment_id",
+										"check-in"
+									],
+									"variable": [
+										{
+											"key": "appointment_id",
+											"value": "411"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/appointment",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"appointment"
+							],
+							"query": [
+								{
+									"key": "pet_id",
+									"value": "3",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/appointment/:appointment_id",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"appointment",
+								":appointment_id"
+							],
+							"variable": [
+								{
+									"key": "appointment_id",
+									"value": "9"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "pet_id",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "status_id",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Desc without questions added",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/appointment/:appointment_id",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"appointment",
+								":appointment_id"
+							],
+							"variable": [
+								{
+									"key": "appointment_id",
+									"value": "22"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "cancel",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "appointment_id",
+									"value": "25",
+									"type": "text"
+								},
+								{
+									"key": "cancellation_reason",
+									"value": "Test cancelling using EzyVetAPI",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/appointment/cancel",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"appointment",
+								"cancel"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "pet_id",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "type_id",
+									"value": "25",
+									"type": "text"
+								},
+								{
+									"key": "status_id",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "start_at",
+									"value": "2022-07-29 11:00:00",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Date Boris",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/appointment",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"appointment"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "appointment-type",
+			"item": [
+				{
+					"name": "list",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/appointment-type",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"appointment-type"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "availability",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/appointment-type/:type_id/availability?date=2022-04-22",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"appointment-type",
+								":type_id",
+								"availability"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "2022-04-22"
+								}
+							],
+							"variable": [
+								{
+									"key": "type_id",
+									"value": "7"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "media",
+			"item": [
+				{
+					"name": "pet-profile-image",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/home/abel/Desktop/image_tests/Pizigani_1367_Chart_10MB.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/media/upload-pet-profile-image",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"media",
+								"upload-pet-profile-image"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "user-profile-image",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/home/abel/Downloads/IMG_1127.jpeg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/media/upload-user-profile-image",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"media",
+								"upload-user-profile-image"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "resource",
+			"item": [
+				{
+					"name": "availability",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/resource/:resource_id/availability?type_id=1&date=30-12-2021",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"resource",
+								":resource_id",
+								"availability"
+							],
+							"query": [
+								{
+									"key": "type_id",
+									"value": "1"
+								},
+								{
+									"key": "date",
+									"value": "30-12-2021"
+								}
+							],
+							"variable": [
+								{
+									"key": "resource_id",
+									"value": "13"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "membership plans",
+			"item": [
+				{
+					"name": "list",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/membership-plan",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"membership-plan"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "payments",
+			"item": [
+				{
+					"name": "invoices",
+					"item": [
+						{
+							"name": "get",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url-api-v1}}/invoice/:invoice_id",
+									"host": [
+										"{{url-api-v1}}"
+									],
+									"path": [
+										"invoice",
+										":invoice_id"
+									],
+									"variable": [
+										{
+											"key": "invoice_id",
+											"value": "115"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/payment",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"payment"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "pay_invoice",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "invoice_id",
+									"value": "2020",
+									"type": "text"
+								},
+								{
+									"key": "payment_method_id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/payment/pay_invoice",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"payment",
+								"pay_invoice"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "pay_invoice Copy",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "invoice_id",
+									"value": "2020",
+									"type": "text"
+								},
+								{
+									"key": "payment_method_id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/payment/pay_invoice",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"payment",
+								"pay_invoice"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "payment_method",
+			"item": [
+				{
+					"name": "list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/payment/payment_method/list",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"payment",
+								"payment_method",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{url-api-v1}}/payment/payment_method/:method_id",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"payment",
+								"payment_method",
+								":method_id"
+							],
+							"variable": [
+								{
+									"key": "method_id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "add",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "card_number",
+									"value": "4242424242424242",
+									"type": "text"
+								},
+								{
+									"key": "expiration_date",
+									"value": "01/2023",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url-api-v1}}/payment/payment_method",
+							"host": [
+								"{{url-api-v1}}"
+							],
+							"path": [
+								"payment",
+								"payment_method"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
